@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#155e63">
+  <meta name="description" content="Plan school supply purchases and keep track of your budget.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="School Supply Planner">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <title>School Supply Budget Planner</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">PLAN SMART · SPEND WELL</p>
+        <h1>School Supply<br><span>Budget Planner</span></h1>
+        <p class="hero-description">Make a thoughtful list, keep an eye on every peso, and shop with confidence.</p>
+      </div>
+      <div class="hero-side">
+        <div class="notebook-art" aria-hidden="true">
+          <div class="art-binding"><i></i><i></i><i></i></div>
+          <div class="art-page">
+            <b>MY LIST</b>
+            <span><i></i></span>
+            <span><i></i></span>
+            <span><i></i></span>
+          </div>
+          <div class="art-pencil"></div>
+          <div class="art-coin">₱</div>
+        </div>
+        <button id="install-button" class="install-button" type="button">Install app</button>
+      </div>
+    </header>
+
+    <div class="utility-row">
+      <p class="welcome">Your school shopping, organized.</p>
+      <span id="connection-status" class="connection"><i></i> Checking connection</span>
+    </div>
+
+    <section class="overview-grid" aria-label="Budget overview">
+      <article class="budget-card">
+        <div class="budget-topline">
+          <label for="budget-input">Your budget</label>
+          <span class="budget-symbol" aria-hidden="true">₱</span>
+        </div>
+        <div class="budget-entry">
+          <span>₱</span>
+          <input id="budget-input" type="number" min="0" step="0.01" value="3000" aria-label="Your budget in Philippine pesos">
+        </div>
+        <p class="budget-hint">Set the amount you plan to spend.</p>
+        <div class="progress-track" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="budget-progress"></span>
+        </div>
+        <div class="progress-labels"><span id="spent-label">₱0.00 spent</span><span id="progress-percent">0%</span></div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-icon total-icon" aria-hidden="true">▤</div>
+        <p>Total cost</p>
+        <strong id="total">₱0.00</strong>
+        <span class="summary-note">For all listed supplies</span>
+      </article>
+
+      <article class="summary-card remaining-card">
+        <div class="summary-icon remaining-icon" aria-hidden="true">✓</div>
+        <p>Budget remaining</p>
+        <strong id="remaining">₱3,000.00</strong>
+        <span id="status" class="status">Ready to plan</span>
+      </article>
+    </section>
+
+    <section class="main-grid">
+      <section class="panel add-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">ADD TO YOUR PLAN</p><h2>Add a supply</h2></div>
+          <span class="section-number">01</span>
+        </div>
+        <p class="section-copy">Add the item, its price, and how many you need.</p>
+        <form id="item-form">
+          <label for="item-name">Supply name</label>
+          <input id="item-name" type="text" maxlength="60" placeholder="e.g. Composition notebook" required>
+          <div class="form-row">
+            <div>
+              <label for="item-price">Price per item</label>
+              <div class="money-input"><span>₱</span><input id="item-price" type="number" min="0.01" step="0.01" placeholder="45.00" required></div>
+            </div>
+            <div>
+              <label for="item-quantity">Quantity</label>
+              <input id="item-quantity" type="number" min="1" max="999" step="1" value="1" required>
+            </div>
+          </div>
+          <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Add to list</button>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="section-heading list-heading">
+          <div><p class="eyebrow">YOUR SHOPPING PLAN</p><h2>Supply list <span id="item-count" class="count-pill">0</span></h2></div>
+          <button id="clear-button" class="clear-button" type="button" hidden>Clear list</button>
+        </div>
+        <div id="item-list" class="item-list" aria-live="polite"></div>
+        <div id="list-footer" class="list-footer" hidden><span>Estimated total</span><strong id="list-total">₱0.00</strong></div>
+      </section>
+    </section>
+
+    <footer class="footer"><span>School Supply Budget Planner</span><span>Your plan is saved on this device.</span></footer>
+  </main>
+</body>
+</html>
